@@ -3,551 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AP Computer Science — Eğitmenler</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>AP Computer Science — Nazmiye & Burak</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Syne:wght@400;500;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #0a0a0f;
-    --paper: #f5f2ec;
-    --accent1: #e84d1c;
-    --accent2: #1c6ee8;
-    --mid: #6b6b72;
-    --line: rgba(10,10,15,0.12);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  /* ── NOISE TEXTURE ── */
-  body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.25rem 3rem;
-    background: rgba(245,242,236,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav-logo {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--mid);
-  }
-
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ink);
-    opacity: 0.6;
-    transition: opacity 0.2s;
-  }
-  .nav-links a:hover { opacity: 1; }
-
-  /* ── HERO ── */
-  .hero {
-    position: relative; z-index: 1;
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding-top: 80px;
-    overflow: hidden;
-  }
-
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 5rem 3rem 5rem 3rem;
-    border-right: 1px solid var(--line);
-  }
-
-  .hero-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent1);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.2s forwards;
-  }
-
-  .hero-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.5rem, 7vw, 6.5rem);
-    font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-    margin-bottom: 2rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.35s forwards;
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--accent1);
-  }
-
-  .hero-sub {
-    max-width: 380px;
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--mid);
-    margin-bottom: 3rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.5s forwards;
-  }
-
-  .hero-badges {
-    display: flex; gap: 0.75rem; flex-wrap: wrap;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.65s forwards;
-  }
-
-  .badge {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.45rem 1rem;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    background: transparent;
-    transition: background 0.2s, color 0.2s;
-    cursor: default;
-  }
-  .badge:hover { background: var(--ink); color: var(--paper); }
-  .badge.blue { border-color: var(--accent2); color: var(--accent2); }
-  .badge.blue:hover { background: var(--accent2); color: var(--paper); }
-
-  .hero-right {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 3rem 2rem;
-    background: var(--ink);
-    overflow: hidden;
-  }
-
-  .hero-code-bg {
-    position: absolute; inset: 0;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.6rem;
-    color: rgba(245,242,236,0.04);
-    line-height: 1.6;
-    padding: 2rem;
-    white-space: pre;
-    overflow: hidden;
-    pointer-events: none;
-    animation: scrollCode 25s linear infinite;
-  }
-
-  @keyframes scrollCode {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-50%); }
-  }
-
-  .hero-stat-block {
-    position: relative; z-index: 2;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: rgba(245,242,236,0.1);
-    opacity: 0;
-    animation: fadeUp 0.8s 0.8s forwards;
-  }
-
-  .stat-item {
-    background: rgba(245,242,236,0.03);
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-    transition: background 0.3s;
-  }
-  .stat-item:hover { background: rgba(245,242,236,0.07); }
-
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    font-weight: 900;
-    color: var(--paper);
-    line-height: 1;
-    display: block;
-  }
-  .stat-num span { color: var(--accent1); }
-
-  .stat-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(245,242,236,0.4);
-    display: block;
-    margin-top: 0.5rem;
-  }
-
-  /* ── SECTION HEADER ── */
-  .section-header {
-    position: relative; z-index: 1;
-    padding: 5rem 3rem 1.5rem;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: baseline;
-    gap: 2rem;
-  }
-
-  .section-number {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--mid);
-    letter-spacing: 0.2em;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  /* ── INSTRUCTORS ── */
-  .instructors {
-    position: relative; z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .instructor-card {
-    padding: 4rem 3rem;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s, transform 0.7s;
-  }
-  .instructor-card.visible { opacity: 1; transform: none; }
-  .instructor-card:nth-child(2) { transition-delay: 0.15s; border-right: none; }
-
-  .instructor-avatar {
-    width: 80px; height: 80px;
-    border-radius: 0;
-    margin-bottom: 2rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .avatar-placeholder {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 900;
-    color: var(--paper);
-  }
-  .avatar-placeholder.red { background: var(--accent1); }
-  .avatar-placeholder.blue { background: var(--accent2); }
-
-  .instructor-course-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.7rem;
-    display: inline-block;
-    margin-bottom: 1.25rem;
-  }
-  .tag-red { border: 1px solid var(--accent1); color: var(--accent1); }
-  .tag-blue { border: 1px solid var(--accent2); color: var(--accent2); }
-
-  .instructor-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin-bottom: 0.5rem;
-  }
-
-  .instructor-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--mid);
-    margin-bottom: 1.75rem;
-  }
-
-  .instructor-bio {
-    font-size: 0.95rem;
-    line-height: 1.75;
-    color: var(--mid);
-    margin-bottom: 2rem;
-  }
-
-  .instructor-skills {
-    display: flex; flex-wrap: wrap; gap: 0.5rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .skill-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.6rem;
-    background: rgba(10,10,15,0.06);
-    color: var(--ink);
-  }
-
-  .instructor-divider {
-    height: 1px;
-    background: var(--line);
-    margin-bottom: 2rem;
-  }
-
-  .instructor-highlights {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
-
-  .highlight-item { }
-  .highlight-val {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    display: block;
-    line-height: 1;
-  }
-  .highlight-val.red { color: var(--accent1); }
-  .highlight-val.blue { color: var(--accent2); }
-  .highlight-desc {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--mid);
-    display: block;
-    margin-top: 0.3rem;
-  }
-
-  /* ── COURSES ── */
-  .courses {
-    position: relative; z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .course-panel {
-    padding: 4rem 3rem;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s, transform 0.7s;
-  }
-  .course-panel.visible { opacity: 1; transform: none; }
-  .course-panel:nth-child(2) { border-right: none; transition-delay: 0.15s; }
-  .course-panel.dark {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .course-code {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-  .course-code.red { color: var(--accent1); }
-  .course-code.blue { color: var(--accent2); }
-
-  .course-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.9rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 1.25rem;
-  }
-
-  .course-desc {
-    font-size: 0.9rem;
-    line-height: 1.75;
-    color: var(--mid);
-    margin-bottom: 2.5rem;
-  }
-  .course-panel.dark .course-desc { color: rgba(245,242,236,0.55); }
-
-  .course-topics { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-  .course-topics li {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--mid);
-  }
-  .course-panel.dark .course-topics li { color: rgba(245,242,236,0.6); }
-  .course-topics li::before {
-    content: '→';
-    font-size: 0.75rem;
-    flex-shrink: 0;
-  }
-  .course-topics li.red::before { color: var(--accent1); }
-  .course-topics li.blue::before { color: var(--accent2); }
-
-  /* ── CONTACT ── */
-  .contact {
-    position: relative; z-index: 1;
-    padding: 5rem 3rem;
-    background: var(--ink);
-    color: var(--paper);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    border-top: 1px solid rgba(245,242,236,0.1);
-  }
-
-  .contact-left { }
-
-  .contact-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(245,242,236,0.4);
-    margin-bottom: 1.5rem;
-  }
-
-  .contact-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: 3rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    margin-bottom: 1.5rem;
-  }
-
-  .contact-heading em { font-style: italic; color: var(--accent1); }
-
-  .contact-text {
-    font-size: 0.9rem;
-    line-height: 1.75;
-    color: rgba(245,242,236,0.55);
-  }
-
-  .contact-right {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-
-  .contact-item {
-    border: 1px solid rgba(245,242,236,0.1);
-    padding: 1.5rem;
-    transition: border-color 0.3s, background 0.3s;
-    cursor: default;
-  }
-  .contact-item:hover { border-color: var(--accent1); background: rgba(232,77,28,0.05); }
-
-  .contact-item-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(245,242,236,0.35);
-    margin-bottom: 0.4rem;
-  }
-
-  .contact-item-val {
-    font-size: 0.95rem;
-    color: var(--paper);
-    font-weight: 400;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    position: relative; z-index: 1;
-    padding: 1.5rem 3rem;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--paper);
-  }
-
-  .footer-copy {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    color: var(--mid);
-  }
-
-  .footer-links { display: flex; gap: 2rem; }
-  .footer-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--mid);
-    transition: color 0.2s;
-  }
-  .footer-links a:hover { color: var(--accent1); }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .hero { grid-template-columns: 1fr; }
-    .hero-right { min-height: 300px; }
-    .hero-left { padding: 3rem 1.5rem; }
-    .section-header { padding: 3rem 1.5rem 1rem; }
-    .instructors, .courses, .contact { grid-template-columns: 1fr; }
-    .instructor-card, .course-panel { padding: 2.5rem 1.5rem; border-right: none; }
-    .contact { padding: 3rem 1.5rem; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
-  }
+:root {
+  --bg: #0d0e12;
+  --surface: #13141a;
+  --paper: #f0ece3;
+  --gold: #c9a84c;
+  --teal: #3bbfb2;
+  --mid: #6b6d7a;
+  --line: rgba(240,236,227,0.08);
+  --line-light: rgba(240,236,227,0.14);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--paper); font-family: 'Syne', sans-serif; font-weight: 400; overflow-x: hidden; }
+body::after { content: ''; position: fixed; inset: 0; z-index: 999; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"); opacity: 0.5; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(13,14,18,0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.nav-logo { font-family: 'Syne Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { font-family: 'Syne Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; color: rgba(240,236,227,0.45); transition: color 0.2s; }
+.nav-links a:hover { color: var(--paper); }
+.hero { min-height: 100vh; padding-top: 70px; display: grid; grid-template-rows: 1fr auto; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 75% 40%, rgba(201,168,76,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 70%, rgba(59,191,178,0.06) 0%, transparent 70%); }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%); }
+.hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4rem 3rem 3rem; gap: 2rem; }
+.hero-eyebrow { font-family: 'Syne Mono', monospace; font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); opacity: 0; animation: fadeUp 0.7s 0.2s forwards; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 9vw, 9rem); font-weight: 700; line-height: 0.88; letter-spacing: -0.02em; opacity: 0; animation: fadeUp 0.8s 0.35s forwards; }
+.hero-title .l2 { font-style: italic; color: var(--gold); }
+.hero-title .l3 { color: var(--teal); }
+.hero-desc { max-width: 520px; font-size: 0.95rem; line-height: 1.8; color: rgba(240,236,227,0.5); opacity: 0; animation: fadeUp 0.8s 0.5s forwards; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; opacity: 0; animation: fadeUp 0.8s 0.65s forwards; }
+.btn { font-family: 'Syne Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 0.75rem 1.75rem; transition: all 0.25s; cursor: pointer; display: inline-block; }
+.btn-gold { background: var(--gold); color: var(--bg); border: 1px solid var(--gold); }
+.btn-gold:hover { background: transparent; color: var(--gold); }
+.btn-out { background: transparent; color: var(--paper); border: 1px solid var(--line-light); }
+.btn-out:hover { border-color: var(--paper); }
+.stats-bar { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--line); opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+.stat-cell { padding: 2rem 1.5rem; text-align: center; border-right: 1px solid var(--line); transition: background 0.3s; }
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: rgba(240,236,227,0.03); }
+.sv { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; line-height: 1; display: block; }
+.sv.gold { color: var(--gold); } .sv.teal { color: var(--teal); }
+.sl { font-family: 'Syne Mono', monospace; font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); display: block; margin-top: 0.4rem; }
+.sec-label { display: flex; align-items: center; gap: 1.5rem; padding: 4rem 3rem 2rem; border-bottom: 1px solid var(--line); }
+.sec-num { font-family: 'Syne Mono', monospace; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--mid); }
+.sec-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; letter-spacing: -0.01em; }
+.instructors { display: grid; grid-template-columns: 1fr 1fr; }
+.inst-card { padding: 4rem 3rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+.inst-card:nth-child(2) { border-right: none; transition-delay: 0.15s; }
+.inst-card.visible { opacity: 1; transform: none; }
+.inst-header { display: flex; align-items: flex-start; gap: 1.5rem; margin-bottom: 2rem; }
+.inst-mono { width: 72px; height: 72px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; font-style: italic; }
+.m-gold { border: 1px solid var(--gold); color: var(--gold); }
+.m-teal { border: 1px solid var(--teal); color: var(--teal); }
+.inst-course-tag { font-family: 'Syne Mono', monospace; font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.25rem 0.6rem; display: inline-block; margin-bottom: 0.6rem; }
+.t-gold { border: 1px solid var(--gold); color: var(--gold); }
+.t-teal { border: 1px solid var(--teal); color: var(--teal); }
+.inst-name { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.inst-role { font-family: 'Syne Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; color: var(--mid); margin-top: 0.35rem; }
+.inst-bio { font-size: 0.88rem; line-height: 1.8; color: rgba(240,236,227,0.55); margin-bottom: 2rem; }
+.inst-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2rem; }
+.itag { font-family: 'Syne Mono', monospace; font-size: 0.55rem; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.25rem 0.55rem; background: rgba(240,236,227,0.05); color: rgba(240,236,227,0.6); border: 1px solid var(--line); }
+.inst-divider { height: 1px; background: var(--line); margin-bottom: 2rem; }
+.inst-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.isv { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; display: block; line-height: 1; }
+.isv.gold { color: var(--gold); } .isv.teal { color: var(--teal); }
+.isl { font-family: 'Syne Mono', monospace; font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); display: block; margin-top: 0.3rem; }
+.hs { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(20px); transition: opacity 0.7s, transform 0.7s; }
+.hs.visible { opacity: 1; transform: none; }
+.hs-item { padding: 2.5rem 3rem; border-right: 1px solid var(--line); display: flex; align-items: flex-start; gap: 1.25rem; transition: background 0.3s; }
+.hs-item:last-child { border-right: none; }
+.hs-item:hover { background: rgba(240,236,227,0.02); }
+.hs-ico { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-style: italic; line-height: 1; flex-shrink: 0; }
+.hs-ico.gold { color: var(--gold); } .hs-ico.teal { color: var(--teal); }
+.hs-h { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; }
+.hs-d { font-size: 0.78rem; line-height: 1.6; color: var(--mid); }
+.courses { display: grid; grid-template-columns: 1fr 1fr; }
+.course-card { padding: 4rem 3rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+.course-card:nth-child(2) { border-right: none; transition-delay: 0.15s; background: rgba(240,236,227,0.02); }
+.course-card.visible { opacity: 1; transform: none; }
+.ccode { font-family: 'Syne Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+.ccode.gold { color: var(--gold); } .ccode.teal { color: var(--teal); }
+.ctitle { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.5rem; }
+.cinstr { font-family: 'Syne Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em; color: var(--mid); margin-bottom: 1.5rem; }
+.cdesc { font-size: 0.88rem; line-height: 1.8; color: rgba(240,236,227,0.5); margin-bottom: 2.5rem; }
+.ctopics { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.ctopics li { font-size: 0.82rem; display: flex; align-items: flex-start; gap: 0.75rem; color: rgba(240,236,227,0.6); line-height: 1.5; }
+.ctopics li::before { content: '▸'; font-size: 0.6rem; flex-shrink: 0; margin-top: 0.2rem; }
+.ctopics li.gold::before { color: var(--gold); } .ctopics li.teal::before { color: var(--teal); }
+.vision { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.vis-l { padding: 5rem 3rem; border-right: 1px solid var(--line); opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+.vis-l.visible { opacity: 1; transform: none; }
+.vis-label { font-family: 'Syne Mono', monospace; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+.vis-h { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 2rem; }
+.vis-h em { font-style: italic; color: var(--teal); }
+.vis-t { font-size: 0.9rem; line-height: 1.85; color: rgba(240,236,227,0.5); }
+.vis-r { padding: 5rem 3rem; display: flex; flex-direction: column; gap: 1.5rem; opacity: 0; transform: translateY(24px); transition: opacity 0.7s 0.15s, transform 0.7s 0.15s; }
+.vis-r.visible { opacity: 1; transform: none; }
+.ci { border: 1px solid var(--line); padding: 1.5rem; transition: border-color 0.3s, background 0.3s; cursor: default; }
+.ci:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+.ci-l { font-family: 'Syne Mono', monospace; font-size: 0.52rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.4rem; }
+.ci-v { font-size: 0.9rem; color: var(--paper); }
+footer { padding: 1.5rem 3rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.ft { font-family: 'Syne Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; color: var(--mid); }
+.flinks { display: flex; gap: 2rem; }
+.flinks a { font-family: 'Syne Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--mid); transition: color 0.2s; }
+.flinks a:hover { color: var(--gold); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; } .nav-links { display: none; }
+  .hero-title { font-size: clamp(3rem, 14vw, 5rem); }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .sec-label { padding: 3rem 1.5rem 1.5rem; }
+  .instructors, .courses, .vision { grid-template-columns: 1fr; }
+  .inst-card, .course-card { padding: 2.5rem 1.5rem; border-right: none; }
+  .vis-l, .vis-r { padding: 3rem 1.5rem; border-right: none; }
+  .hs { grid-template-columns: 1fr; }
+  .hs-item { border-right: none; border-bottom: 1px solid var(--line); }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="nav-logo">AP CS — Eğitmenler</div>
+  <div class="nav-logo">AP CS // İzmir</div>
   <ul class="nav-links">
     <li><a href="#instructors">Eğitmenler</a></li>
     <li><a href="#courses">Dersler</a></li>
@@ -555,254 +137,160 @@
   </ul>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
-  <div class="hero-left">
-    <div class="hero-label">// AP Computer Science</div>
-    <h1 class="hero-title">Kod<br>Yazmayı<br><em>Öğren.</em></h1>
-    <p class="hero-sub">AP Computer Science Principles ve AP Computer Science A alanlarında uzman iki eğitmenle lise düzeyinden ileri programlamaya adım atın.</p>
-    <div class="hero-badges">
-      <span class="badge">AP CSP</span>
-      <span class="badge blue">AP CS A</span>
-      <span class="badge">College Board Uyumlu</span>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">// AP Computer Science · İzmir, Türkiye</div>
+    <h1 class="hero-title">
+      <span>Kod</span><br>
+      <span class="l2">Yazmanın</span><br>
+      <span class="l3">Sanatı.</span>
+    </h1>
+    <p class="hero-desc">AP Computer Science Principles ve AP CS A derslerinde uzman iki eğitmen — <strong>Nazmiye Odabaşı</strong> ve <strong>Burak Evrentuğ</strong> — ile geleceğin teknolojisini inşa etmeye hazırlan.</p>
+    <div class="hero-cta">
+      <a href="#instructors" class="btn btn-gold">Eğitmenleri Tanı</a>
+      <a href="#contact" class="btn btn-out">İletişime Geç</a>
     </div>
   </div>
-  <div class="hero-right">
-    <div class="hero-code-bg">public class APStudent {
-  private String name;
-  private int score;
-
-  public APStudent(String name) {
-    this.name = name;
-    this.score = 0;
-  }
-
-  public void study() {
-    this.score += 10;
-    System.out.println(name +
-      " is learning!");
-  }
-
-  public int getScore() {
-    return score;
-  }
-}
-
-// AP CS Principles
-function createData(arr) {
-  return arr.map(x => x * 2)
-    .filter(x => x > 10)
-    .reduce((a,b) => a+b, 0);
-}
-
-// Algorithms & Abstraction
-for (int i = 0; i < n; i++) {
-  if (arr[i] > max) {
-    max = arr[i];
-  }
-}
-
-public class APStudent {
-  private String name;
-  private int score;
-
-  public APStudent(String name) {
-    this.name = name;
-    this.score = 0;
-  }
-
-  public void study() {
-    this.score += 10;
-  }
-}
-
-function createData(arr) {
-  return arr.map(x => x * 2)
-    .filter(x => x > 10);
-}
-
-for (int i = 0; i < n; i++) {
-  if (arr[i] > max) max = arr[i];
-}</div>
-    <div class="hero-stat-block">
-      <div class="stat-item">
-        <span class="stat-num">5<span>★</span></span>
-        <span class="stat-label">AP Exam Skoru</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">2</span>
-        <span class="stat-label">Uzman Eğitmen</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">200<span>+</span></span>
-        <span class="stat-label">Mezun Öğrenci</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">8<span>+</span></span>
-        <span class="stat-label">Yıl Deneyim</span>
-      </div>
-    </div>
+  <div class="stats-bar">
+    <div class="stat-cell"><span class="sv gold">2</span><span class="sl">Uzman Eğitmen</span></div>
+    <div class="stat-cell"><span class="sv teal">AP</span><span class="sl">College Board Uyumlu</span></div>
+    <div class="stat-cell"><span class="sv gold">21</span><span class="sl">Şehir Kodlama Projesi</span></div>
+    <div class="stat-cell"><span class="sv teal">2</span><span class="sl">Kişilik Ekip</span></div>
   </div>
 </section>
 
-<!-- INSTRUCTORS -->
-<div class="section-header" id="instructors">
-  <span class="section-number">01 —</span>
-  <h2 class="section-title">Eğitmenler</h2>
+<div class="sec-label" id="instructors">
+  <span class="sec-num">01 —</span>
+  <h2 class="sec-title">Eğitmenler</h2>
 </div>
 
 <div class="instructors">
-  <div class="instructor-card">
-    <div class="instructor-avatar">
-      <div class="avatar-placeholder red">AK</div>
+  <div class="inst-card">
+    <div class="inst-header">
+      <div class="inst-mono m-gold">NO</div>
+      <div>
+        <span class="inst-course-tag t-gold">AP Computer Science Principles</span>
+        <div class="inst-name">Nazmiye Odabaşı</div>
+        <div class="inst-role">Veri Bilimci · Full Stack Geliştirici · AP CSP Eğitmeni</div>
+      </div>
     </div>
-    <div class="instructor-course-tag tag-red">AP Computer Science Principles</div>
-    <h3 class="instructor-name">Ayşe Kılıç</h3>
-    <div class="instructor-title">AP CSP Baş Eğitmeni · Yazılım Mühendisi</div>
-    <p class="instructor-bio">
-      Bilgisayar bilimleri eğitiminde 9 yıllık deneyime sahip Ayşe, öğrencilere dijital dünyanın temel kavramlarını sezgisel ve uygulamalı yöntemlerle öğretiyor. College Board sertifikalı AP CSP eğitmeni olarak her yıl öğrencilerini yüksek puanlarla sınava hazırlıyor.
-    </p>
-    <div class="instructor-skills">
-      <span class="skill-tag">Python</span>
-      <span class="skill-tag">Scratch</span>
-      <span class="skill-tag">Veri Bilimi</span>
-      <span class="skill-tag">Siber Güvenlik</span>
-      <span class="skill-tag">Algoritmalar</span>
-      <span class="skill-tag">Internet & Web</span>
+    <p class="inst-bio">Dokuz Eylül Üniversitesi Bilgisayar Mühendisliği mezunu olan Nazmiye, biyoinformatikten veri mühendisliğine, web geliştirmeden AP eğitimine uzanan geniş bir deneyim yelpazesine sahiptir. Eraslan Özel Okulları'nda 10. sınıflara İngilizce olarak AP CSP dersi vermekte; hesaplamalı düşünce ve proje tabanlı öğrenmeyi merkeze alan anlayışıyla öğrencilerin potansiyelini açığa çıkarmaktadır. IBG, ENBIOSIS ve GENOMIZE gibi prestijli kurumlardaki araştırma deneyimi, derse benzersiz bir akademik derinlik katmaktadır.</p>
+    <div class="inst-tags">
+      <span class="itag">Python</span><span class="itag">R</span><span class="itag">Django</span><span class="itag">Vue.js</span><span class="itag">Docker</span><span class="itag">Veri Bilimi</span><span class="itag">Biyoinformatik</span><span class="itag">HPC</span><span class="itag">PostgreSQL</span><span class="itag">AWS</span>
     </div>
-    <div class="instructor-divider"></div>
-    <div class="instructor-highlights">
-      <div class="highlight-item">
-        <span class="highlight-val red">%94</span>
-        <span class="highlight-desc">5 Alan Oranı</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-val red">150+</span>
-        <span class="highlight-desc">Mezun Öğrenci</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-val red">9</span>
-        <span class="highlight-desc">Yıl Deneyim</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-val red">CB</span>
-        <span class="highlight-desc">Sertifikalı</span>
-      </div>
+    <div class="inst-divider"></div>
+    <div class="inst-stats">
+      <div><span class="isv gold">4</span><span class="isl">Yayın</span></div>
+      <div><span class="isv gold">9+</span><span class="isl">Yıl Deneyim</span></div>
+      <div><span class="isv gold">CB</span><span class="isl">Sertifikalı</span></div>
     </div>
   </div>
 
-  <div class="instructor-card">
-    <div class="instructor-avatar">
-      <div class="avatar-placeholder blue">MC</div>
+  <div class="inst-card">
+    <div class="inst-header">
+      <div class="inst-mono m-teal">BE</div>
+      <div>
+        <span class="inst-course-tag t-teal">AP Computer Science A</span>
+        <div class="inst-name">Burak Evrentuğ</div>
+        <div class="inst-role">Öğr. Gör. · Girişimci · Robotik & Kodlama Eğitmeni</div>
+      </div>
     </div>
-    <div class="instructor-course-tag tag-blue">AP Computer Science A</div>
-    <h3 class="instructor-name">Mert Çelik</h3>
-    <div class="instructor-title">AP CS A Baş Eğitmeni · Java Geliştirici</div>
-    <p class="instructor-bio">
-      Java ve nesne yönelimli programlama konusundaki derin uzmanlığıyla Mert, öğrencileri AP CS A sınavının zorlu sorularına ve gerçek dünya yazılım projelerine hazırlıyor. Sektör deneyimini sınıfa taşıyan anlayışıyla, soyut kavramları somut örneklerle pekiştiriyor.
-    </p>
-    <div class="instructor-skills">
-      <span class="skill-tag">Java</span>
-      <span class="skill-tag">OOP</span>
-      <span class="skill-tag">Veri Yapıları</span>
-      <span class="skill-tag">Recursive</span>
-      <span class="skill-tag">ArrayList</span>
-      <span class="skill-tag">2D Arrays</span>
+    <p class="inst-bio">DEÜ Bilgisayar Mühendisliği lisans ve Yönetim Bilişim Sistemleri yüksek lisans mezunu olan Burak, aynı alanda doktora eğitimini sürdürmekte; İzmir Ekonomi Üniversitesi'nde öğretim görevlisi olarak çalışmaktadır. Üniversitenin 2. sınıfından itibaren girişimcilik yolculuğuna çıkan Burak, Kodlamaca Projesi ile Türkiye'nin 21 şehrinde çocuklara ücretsiz kodlama öğretmiş; First Lego League koçu olarak öğrencileriyle Berlin ve Prag gibi uluslararası maker fuarlarında Türkiye'yi temsil etmiştir.</p>
+    <div class="inst-tags">
+      <span class="itag">Java</span><span class="itag">Python</span><span class="itag">C#</span><span class="itag">Makine Öğrenmesi</span><span class="itag">Derin Öğrenme</span><span class="itag">Arduino</span><span class="itag">Raspberry Pi</span><span class="itag">Scratch</span><span class="itag">SQL</span><span class="itag">FLL Koçu</span>
     </div>
-    <div class="instructor-divider"></div>
-    <div class="instructor-highlights">
-      <div class="highlight-item">
-        <span class="highlight-val blue">%91</span>
-        <span class="highlight-desc">5 Alan Oranı</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-val blue">120+</span>
-        <span class="highlight-desc">Mezun Öğrenci</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-val blue">7</span>
-        <span class="highlight-desc">Yıl Deneyim</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-val blue">CB</span>
-        <span class="highlight-desc">Sertifikalı</span>
-      </div>
+    <div class="inst-divider"></div>
+    <div class="inst-stats">
+      <div><span class="isv teal">21</span><span class="isl">Şehir</span></div>
+      <div><span class="isv teal">2</span><span class="isl">Kişilik Ekip</span></div>
+      <div><span class="isv teal">Int.</span><span class="isl">Ödüller</span></div>
     </div>
   </div>
 </div>
 
-<!-- COURSES -->
-<div class="section-header" id="courses">
-  <span class="section-number">02 —</span>
-  <h2 class="section-title">Dersler</h2>
+<div class="hs">
+  <div class="hs-item">
+    <div class="hs-ico gold">∞</div>
+    <div>
+      <div class="hs-h">Araştırma Temelli Öğretim</div>
+      <div class="hs-d">Nazmiye'nin biyoinformatik ve veri mühendisliği geçmişi, AP CSP dersine gerçek dünya bağlamı ve akademik derinlik katıyor.</div>
+    </div>
+  </div>
+  <div class="hs-item">
+    <div class="hs-ico teal">◈</div>
+    <div>
+      <div class="hs-h">Uluslararası Deneyim</div>
+      <div class="hs-d">Burak, öğrencileriyle Berlin ve Prag maker fuarlarına katılmış; FLL ile dünya sahnesinde Türkiye'yi başarıyla temsil etmiştir.</div>
+    </div>
+  </div>
+  <div class="hs-item">
+    <div class="hs-ico gold">✦</div>
+    <div>
+      <div class="hs-h">Sosyal Sorumluluk</div>
+      <div class="hs-d">Kodlamaca Projesi ile Türkiye genelinde 21 şehirde binlerce çocuğa ücretsiz kodlama imkânı sunulmuş; proje büyümeye devam etmektedir.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-label" id="courses">
+  <span class="sec-num">02 —</span>
+  <h2 class="sec-title">Dersler</h2>
 </div>
 
 <div class="courses">
-  <div class="course-panel">
-    <div class="course-code red">AP CSP</div>
-    <h3 class="course-name">Computer Science<br>Principles</h3>
-    <p class="course-desc">
-      Programlamanın temel kavramlarından internet altyapısına, veri analizinden siber güvenliğe kadar bilişimin tüm boyutlarını kapsayan giriş seviyesi AP dersi.
-    </p>
-    <ul class="course-topics">
-      <li class="red">Yaratıcı Geliştirme & Soyutlama</li>
-      <li class="red">Veri ve Analiz</li>
-      <li class="red">Algoritmalar & Programlama</li>
-      <li class="red">Bilgisayar Sistemleri & Ağlar</li>
-      <li class="red">Bilişimin Etkileri</li>
-      <li class="red">Performans Görevi (Create PT)</li>
+  <div class="course-card">
+    <div class="ccode gold">AP CSP</div>
+    <h3 class="ctitle">Computer Science<br>Principles</h3>
+    <div class="cinstr">Eğitmen: Nazmiye Odabaşı · 10. Sınıf · İngilizce</div>
+    <p class="cdesc">Programlamanın temellerinden internet altyapısına, veri analizinden etik sorulara kadar bilişimin tüm boyutlarını kapsayan geniş kapsamlı giriş dersi. Python ile uygulamalı projeler içerir.</p>
+    <ul class="ctopics">
+      <li class="gold">Yaratıcı Geliştirme & Soyutlama</li>
+      <li class="gold">Veri Analizi & Görselleştirme</li>
+      <li class="gold">Algoritmalar & Programlama (Python)</li>
+      <li class="gold">Bilgisayar Sistemleri & Ağlar</li>
+      <li class="gold">Siber Güvenlik & İnternet</li>
+      <li class="gold">Bilişimin Toplumsal Etkileri</li>
+      <li class="gold">Create Performance Task</li>
     </ul>
   </div>
-
-  <div class="course-panel dark">
-    <div class="course-code blue">AP CS A</div>
-    <h3 class="course-name">Computer Science A<br><span style="opacity:0.6; font-size:0.85em;">Java ile İleri Programlama</span></h3>
-    <p class="course-desc">
-      Java diliyle nesne yönelimli programlamayı, veri yapılarını ve algoritmik düşünceyi derinlemesine ele alan ileri seviye AP dersi.
-    </p>
-    <ul class="course-topics">
-      <li class="blue">Nesne Yönelimli Programlama (OOP)</li>
-      <li class="blue">Sınıflar, Kalıtım & Polimorfizm</li>
-      <li class="blue">ArrayList & Array İşlemleri</li>
-      <li class="blue">Recursive Algoritmalar</li>
-      <li class="blue">Sıralama & Arama Algoritmaları</li>
-      <li class="blue">2D Diziler & Matris İşlemleri</li>
+  <div class="course-card">
+    <div class="ccode teal">AP CS A</div>
+    <h3 class="ctitle">Computer Science A<br><span style="font-size:0.75em;opacity:0.6;">Java ile İleri Programlama</span></h3>
+    <div class="cinstr">Eğitmen: Burak Evrentuğ · İleri Seviye</div>
+    <p class="cdesc">Java diliyle nesne yönelimli programlamayı, veri yapılarını ve algoritmik tasarımı derinlemesine ele alan, yazılım mühendisliğinin temellerini atan ileri düzey AP dersi.</p>
+    <ul class="ctopics">
+      <li class="teal">Nesne Yönelimli Programlama (OOP)</li>
+      <li class="teal">Sınıflar, Kalıtım & Polimorfizm</li>
+      <li class="teal">ArrayList, Array & 2D Diziler</li>
+      <li class="teal">Recursive Algoritmalar</li>
+      <li class="teal">Sıralama & Arama Algoritmaları</li>
+      <li class="teal">Iterasyon & Kontrol Yapıları</li>
+      <li class="teal">Free Response Soru Stratejileri</li>
     </ul>
   </div>
 </div>
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="contact-left">
-    <div class="contact-label">// 03 — İletişim</div>
-    <h2 class="contact-heading">Başlamaya<br><em>hazır</em><br>mısın?</h2>
-    <p class="contact-text">
-      AP Computer Science sınavına hazırlanmak için doğru yerdesiniz. Ücretsiz tanışma dersi için bize ulaşın.
-    </p>
+<div class="sec-label" id="contact">
+  <span class="sec-num">03 —</span>
+  <h2 class="sec-title">İletişim</h2>
+</div>
+
+<div class="vision">
+  <div class="vis-l">
+    <div class="vis-label">// Birlikte Büyüyelim</div>
+    <h2 class="vis-h">Geleceği<br>birlikte<br><em>kodlayalım.</em></h2>
+    <p class="vis-t">AP sınavına hazırlanmak, üniversite başvurularını güçlendirmek veya gerçek dünyada kullanılabilir yazılım becerileri kazanmak istiyorsan, doğru adrestesin. Ücretsiz tanışma dersi için bize ulaşabilirsin.</p>
   </div>
-  <div class="contact-right">
-    <div class="contact-item">
-      <div class="contact-item-label">E-posta</div>
-      <div class="contact-item-val">info@apcsegitim.com</div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-item-label">Telefon</div>
-      <div class="contact-item-val">+90 (212) 000 00 00</div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-item-label">Konum</div>
-      <div class="contact-item-val">İstanbul, Türkiye · Online Seçeneği Mevcut</div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-item-label">Ders Günleri</div>
-      <div class="contact-item-val">Hafta içi & Hafta sonu · Esnek Saatler</div>
-    </div>
+  <div class="vis-r">
+    <div class="ci"><div class="ci-l">E-posta</div><div class="ci-v">nzmye.arslan01@gmail.com</div></div>
   </div>
-</section>
+</div>
 
 <footer>
-  <span class="footer-copy">© 2026 AP CS Eğitim — Ayşe Kılıç & Mert Çelik</span>
-  <div class="footer-links">
+  <span class="ft">© 2026 — Nazmiye Odabaşı & Burak Evrentuğ · AP Computer Science</span>
+  <div class="flinks">
     <a href="#instructors">Eğitmenler</a>
     <a href="#courses">Dersler</a>
     <a href="#contact">İletişim</a>
@@ -810,14 +298,10 @@ for (int i = 0; i < n; i++) {
 </footer>
 
 <script>
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.instructor-card, .course-panel').forEach(el => observer.observe(el));
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.inst-card, .course-card, .vis-l, .vis-r, .hs').forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
